@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Application | Good Will Center</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="background: var(--gray-bg);">
+
+    <header>
+        <div class="nav-main">
+            <div class="container">
+                <a href="../index.html" class="logo-container">
+                    <div class="logo-text">
+                        <h1>GOOD WILL CENTER</h1>
+                        <span>Status Tracking</span>
+                    </div>
+                </a>
+                <nav class="nav-links">
+                    <a href="../index.html">Back to Home</a>
+                    <a href="index.html">Payment Portal</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Track Your Policy Application</h2>
+                <p>Enter your CNIC or Mobile Number to check the current status of your application.</p>
+            </div>
+
+            <div class="form-container" style="max-width: 500px;">
+                <form id="trackingForm">
+                    <div class="form-group">
+                        <label>Enter CNIC or Mobile Number</label>
+                        <input type="text" id="trackId" placeholder="e.g. 35202-XXXXXXX-X or 03XXXXXXXXX" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Search Status</button>
+                </form>
+            </div>
+
+            <div id="trackingResult" style="margin-top: 50px; display: none;">
+                <div class="policy-card"
+                    style="max-width: 600px; margin: 0 auto; border-left: 10px solid var(--primary);">
+                    <div id="statusContent">
+                        <!-- Content will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('trackingForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const id = document.getElementById('trackId').value;
+            const resultDiv = document.getElementById('trackingResult');
+            const content = document.getElementById('statusContent');
+
+            resultDiv.style.display = 'block';
+
+            // Mock logic for demonstration (will be replaced with Firebase)
+            if (id === '12345') {
+                content.innerHTML = `
+                    <h3>Status: <span style="color: #f39c12;">In Progress</span></h3>
+                    <p style="margin: 15px 0; font-size: 1.1rem;">"Please wait some hours more"</p>
+                 `;
+            } else if (id === '67890') {
+                content.innerHTML = `
+                    <h3>Status: <span style="color: var(--primary);">Action Officer Assigned</span></h3>
+                    <div style="margin-top: 15px; background: #f0f0f0; padding: 15px; border-radius: 8px;">
+                        <p><strong>Officer Name:</strong> Muhammad Yaseen</p>
+                        <p><strong>Officer Mobile:</strong> +92 301 7936741</p>
+                    </div>
+                `;
+            } else if (id === 'pass') {
+                content.innerHTML = `
+                    <h3>Status: <span style="color: #27ae60;">Result / Pass</span></h3>
+                    <p style="margin: 15px 0; font-size: 1.1rem; color: #27ae60; font-weight: 700;">"Congrats! Passed your Policy"</p>
+                    <a href="#" class="btn-primary"><i class="fas fa-download"></i> Download Receipt</a>
+                `;
+            } else {
+                content.innerHTML = `
+                    <h3>Not Found</h3>
+                    <p>No application found with this ID. Please check and try again or contact support.</p>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>
